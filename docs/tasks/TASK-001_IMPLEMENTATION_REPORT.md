@@ -6,7 +6,7 @@ The task dispatch assigned implementation to Claude, while AGENTS.md (D5) names 
 
 ## 1. Base and final SHA
 
-Base: `75d3044f14dfa31911c3783f2966e84f2abdc06e` (equal to `origin/main` when the branch was created). Branch: `feat/task-001-platform-spike`. The final SHA is the head of the draft pull request; this file cannot contain its own commit id. The last commit that changes runtime files is `d406dac`.
+Base: `75d3044f14dfa31911c3783f2966e84f2abdc06e` (equal to `origin/main` when the branch was created). Branch: `feat/task-001-platform-spike`. The final SHA is the head of this branch; this file cannot contain its own commit id. The draft pull request could not be created by the implementer (GitHub returned 403 "Resource not accessible by integration"); the owner can open it from the branch. The last commit that changes runtime files is `d406dac`.
 
 ## 2. Architecture
 
