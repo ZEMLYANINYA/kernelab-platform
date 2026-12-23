@@ -1,0 +1,4 @@
+# ADR-0002: Prototype baseline
+Status: PROPOSED; refines ADR-0001 without approving it.
+Checked 2026-12-23: https://docs.wagtail.org/en/stable-7.4.x/releases/upgrading.html lists Wagtail 7.4 LTS compatibility with Django 5.2 and Python 3.13. https://www.djangoproject.com/weblog/2025/dec/03/django-60-released/ states Django 5.2 security/data-loss fixes until April 2028.
+Candidate: Python 3.13, Django 5.2 LTS, Wagtail 7.4 LTS, PostgreSQL 17, server-rendered templates, minimal local CSS/JS. PostgreSQL and remaining dependencies require compatibility and license verification during spike. Resolve latest supported patch versions and lock transitive dependencies; no floating production tags. No Redis, Celery, SPA, external forum or public API in spike. Compare editorial workflow, permissions, SSR and operational complexity against API-first alternative. Owner approval required before implementation.
