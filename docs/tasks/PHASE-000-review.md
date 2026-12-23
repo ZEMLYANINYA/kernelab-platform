@@ -1,0 +1,3 @@
+# Independent architecture review
+Status: REQUESTED, not performed.
+Review all architecture, ADR, security, requirements and runbook documents at a fixed commit. Check conflicting decisions, MVP scope, data ownership, authentication, research isolation, privacy, licensing, SEO, deployment and recovery feasibility. Explicitly review custom user model timing, import trust boundaries, moderation, signing separation and public repository exposure. Verify official dependency support and licenses. Record findings with severity, file/line, evidence and remediation; distinguish unresolved owner decisions from defects. No implementation or deployment. PASS only if critical/high findings resolved and owner decisions recorded. TASK-001 remains blocked until approval.
