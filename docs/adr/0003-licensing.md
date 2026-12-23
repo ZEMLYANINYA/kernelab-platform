@@ -1,0 +1,3 @@
+# ADR-0003: Licensing
+Status: PROPOSED; owner decision required.
+Options for original platform code: Apache-2.0 (permissive with patent grant), AGPL-3.0 (network copyleft), or proprietary/all rights reserved. Recommend Apache-2.0 only if owner intends permissive reuse. No license grant is made by this ADR. Separate licenses for original datasets (consider CC BY 4.0 or ODbL 1.0), articles (consider CC BY 4.0), and independently authored rules. Verify database rights, third-party terms and compatibility before adoption. Do not copy restricted tracker catalogs into original datasets. Maintain source/license/provenance inventory and dependency notices. Public repository does not imply open-source license. No LICENSE file until owner explicitly approves.
