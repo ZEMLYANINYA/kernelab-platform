@@ -1,7 +1,8 @@
 # Platform requirements
 Status: PROPOSED future requirements; stage order owner-approved.
 ## Stage 1 CMS (MVP)
-Public home, articles, research, project pages, documentation, release metadata, editorial CMS, staff authentication, audit, search and SEO. Public registration and community are designed now but enabled only after abuse controls and moderation are ready. ## Stage 2 Intelligence
+Public home, articles, research, project pages, documentation, release metadata, editorial CMS, staff authentication, audit, search and SEO. Public registration and community are designed now but enabled only after abuse controls and moderation are ready.
+## Stage 2 Intelligence
 Tracker catalog starts with reviewed manually quarantined imported records, not live scanning. Provenance/license gate before import; signing gate before rule release.
 ## Stage 3 Accounts
 Member accounts, subscriptions, verification and abuse controls.
