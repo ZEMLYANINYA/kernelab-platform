@@ -1,15 +1,10 @@
 # Identity and access
-Status: PROPOSED
-One identity authority. Prefer framework-supported authentication and maintained MFA integration; do not implement cryptography. Separate public profile from private account data. Staff MFA mandatory before launch; recovery codes protected and sessions revocable. Email verification before public posting.
-## Authorization
-Guest: published content only.
-Member: own profile, own drafts/posts, reports.
-Contributor: submit research or data for review, no publication.
-Editor: review and publish assigned content.
-Research reviewer: validate classifications, no rule signing by default.
-Maintainer: manage assigned projects and release metadata.
-Moderator: moderate assigned community scope; no access to private credentials.
-Administrator: restricted platform operations; privileged actions audited.
-Roles additive only within explicit scopes; deny by default. Object-level authorization on every mutation and private read. No client-side permission enforcement alone. Prevent self-escalation and unauthorized role assignment. Separate release approval and signing authority.
-## Tests
-Anonymous draft access denied; member cannot edit another member's data; editor cannot grant roles; moderator cannot access private evidence; revoked session cannot mutate; scoped maintainer cannot modify another project. Account deletion, recovery and rate-limit behavior tested.
+Owner-approved baseline: custom AbstractUser without username, email USERNAME_FIELD, custom manager, bigint PK. Trim and lowercase email under explicit case-insensitive account policy; database unique constraint on Lower(email) plus unique email field. Validate email, no provider-specific alias collapsing. No public registration or email change in spike. Future verified email change and recovery require auth ADR. Deactivation revokes access; deletion per data category, preserve publications with nullable author reference or anonymized attribution, no cascading content deletion. Audit retention separately approved.
+Spike roles use Django groups and Wagtail page-tree permissions; no custom RBAC engine. Matrix:
+| Role | Read live | Edit own assigned draft | Submit | Publish assigned tree | Manage users/roles |
+|---|---|---|---|---|---|
+| Anonymous | yes | no | no | no | no |
+| Contributor | yes | yes | yes | no | no |
+| Editor | yes | yes (assigned tree, including others) | yes | yes, not own submission | no |
+| Superuser | yes | yes | yes | yes | yes |
+Contributor cannot edit other authors' drafts; enforce via Wagtail ownership and tests, explicit guard if needed. Editor review must differ from author; superuser break-glass exception logged with reason. No ordinary staff user-management permissions. Test direct endpoints, cross-tree access, role escalation, CSRF, anonymous drafts. Future scoped roles and MFA require separate ADR. Production admin on admin.kernelab.tech, host-only separate sessions, VPN and MFA; public admin routes 404.
