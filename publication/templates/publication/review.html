@@ -1,0 +1,19 @@
+{% load wagtailcore_tags %}<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Review</title></head><body>
+<p><a href="{% url 'kl_review_list' %}">Back to the list</a></p>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<h1>{{ draft.title }}</h1>
+<p>Revision {{ revision.pk }}. Slug: {{ draft.slug }}.</p>
+{% if draft.body %}<article>{{ draft.body|richtext }}</article>{% else %}<p>{{ draft.intro }}</p>{% endif %}
+<form method="post">{% csrf_token %}
+  <input type="hidden" name="revision_id" value="{{ revision.pk }}">
+  <p><label>Reason (required to reject or break glass)<br><textarea name="reason"></textarea></label></p>
+  <button name="action" value="approve">Approve and publish revision {{ revision.pk }}</button>
+  <button name="action" value="reject">Reject</button>
+  {% if request.user.is_superuser %}<button name="action" value="break_glass">Break-glass publish</button>{% endif %}
+</form>
+{% if page.live %}<h2>Withdraw</h2><form method="post" action="{% url 'kl_withdraw' page.pk %}">{% csrf_token %}
+  <label>Reason<br><textarea name="reason" required></textarea></label><button>Withdraw published page</button></form>{% endif %}
+{% if request.user.is_superuser and not page.first_published_at %}<h2>Delete draft (break-glass)</h2>
+<form method="post" action="{% url 'kl_delete_draft' page.pk %}">{% csrf_token %}
+  <label>Reason<br><textarea name="reason" required></textarea></label><button>Delete draft</button></form>{% endif %}
+</body></html>

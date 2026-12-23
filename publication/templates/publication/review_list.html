@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Review</title></head><body>
+<h1>Pages awaiting review</h1>
+<p><a href="{% url 'wagtailadmin_home' %}">Admin home</a></p>
+{% for message in messages %}<p>{{ message }}</p>{% endfor %}
+<ul>{% for page in pages %}<li><a href="{% url 'kl_review' page.pk %}">{{ page.draft_title }}</a></li>{% empty %}<li>Nothing to review.</li>{% endfor %}</ul>
+</body></html>
