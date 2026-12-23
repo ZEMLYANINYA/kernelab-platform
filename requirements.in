@@ -1,0 +1,6 @@
+# Direct runtime dependencies. Regenerate the lock with the command in README.md.
+Django==5.2.20
+wagtail==7.4.5
+psycopg[binary]==3.3.11
+gunicorn==27.0.1
+whitenoise==6.12.0

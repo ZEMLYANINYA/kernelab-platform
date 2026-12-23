@@ -1,0 +1,38 @@
+# Local spike only. No database port is published and the web port is loopback only.
+services:
+  db:
+    image: postgres:17.12-trixie@sha256:1b1eb5b6a5814539681da4115da7c68dba070af277f94e0a771b05d3b2ff4b3a
+    environment:
+      POSTGRES_DB: kernelab
+      POSTGRES_USER: kernelab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run the new-env script first}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kernelab -d kernelab -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  web:
+    build: .
+    image: kernelab-spike:local
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?run the new-env script first}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run the new-env script first}
+      SYNTH_ADMIN_PASSWORD: ${SYNTH_ADMIN_PASSWORD:-}
+      SYNTH_EDITOR_PASSWORD: ${SYNTH_EDITOR_PASSWORD:-}
+      SYNTH_CONTRIBUTOR_PASSWORD: ${SYNTH_CONTRIBUTOR_PASSWORD:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz/', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db-data:

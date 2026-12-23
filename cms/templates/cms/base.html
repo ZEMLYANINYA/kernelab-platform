@@ -1,0 +1,14 @@
+{% load static wagtailcore_tags %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} — Kernelab</title>
+  <link rel="canonical" href="{% fullpageurl page %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  <header><a href="/en/">Kernelab</a></header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>
