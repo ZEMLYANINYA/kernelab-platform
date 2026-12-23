@@ -1,0 +1,5 @@
+# TASK-001 — Local platform proof of concept
+Status: BLOCKED pending owner approval of baseline and independent PHASE-000 review.
+Goal: validate Django/Wagtail candidate, not build production.
+Scope: task branch; minimal Python project, locked dependencies, local Compose with PostgreSQL, custom user model before first migration, Wagtail home/article page, draft/publish workflow, SSR templates, health endpoint, synthetic fixtures, tests and README run commands. Bind local ports to loopback; no default passwords or committed secrets. No public registration, forum, crawler, production deployment, external analytics or real data.
+Acceptance: clean clone builds; migrations succeed on empty PostgreSQL; staff can create draft and publish; anonymous cannot read draft or admin; published page returns meaningful HTML without JS; unauthorized mutation rejected; health check works; tests run and results recorded; dependency licenses and support checked; resource usage measured with stated environment; cleanup/rollback documented. Include comparison findings and unresolved issues. Do not merge. Independent reviewer reproduces checks and returns PASS/FIX/BLOCKED.
