@@ -1,2 +1,5 @@
-# Independent review
-AUDIT-000 returned FIX. AUDIT-000A reviews remediation at fixed SHA, checks F001-F004, F012, F022 and regressions, verifies all 26 findings remain tracked. PASS requires no open CRITICAL or spike-blocking HIGH or other designated spike blockers. Owner approval required before merge and spike execution. AUDIT-001 verifies actual spike before final stack acceptance. Reviewer must not author fixes.
+# Independent architecture review
+Status: AUDIT-000 and AUDIT-000A returned FIX; AUDIT-000B pending.
+Review all architecture, ADR, security, requirements and runbook documents at a fixed commit. Check conflicting decisions, MVP scope, data ownership, authentication, research isolation, privacy, licensing, SEO, deployment and recovery feasibility. Explicitly review custom user model timing, import trust boundaries, moderation, signing separation and public repository exposure. Verify official dependency support and licenses. Record findings with severity, file/line, evidence and remediation; distinguish unresolved owner decisions from defects. No implementation or deployment. Spike PASS only if no open CRITICAL or designated spike blockers, owner decisions recorded, and deferred findings have explicit gates. AUDIT-001 verifies runtime evidence before final stack acceptance. TASK-001 remains blocked until approval.
+
+AUDIT-000B reviews TASK-000B diff, original base preservation, F004/F022/F021 and N01-N06, and partial F007/F008/F010/F015. No self-approval.
