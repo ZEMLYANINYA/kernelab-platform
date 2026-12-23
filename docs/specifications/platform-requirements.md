@@ -1,7 +1,15 @@
 # Platform requirements
-Stage 0: local spike only, home/article, staff auth, editorial workflow, SSR and tests.
-Stage 1 CMS: public articles, research, projects, releases, docs, search and editorial administration. Production security gates required.
-Stage 2 Intelligence: reviewed catalog and manual quarantined import; provenance and licensing gates before import; signed rules separate gate.
-Stage 3 Accounts: public registration, verification, privacy and abuse controls.
-Stage 4 Community: build-vs-buy decision, moderation and appeals before launch.
-No arbitrary public scanner, malware execution, advertising trackers, mandatory extension account, automatic publication, Kubernetes or paid subscriptions in initial scope. Anonymous published content without nonessential cookies; drafts and private files inaccessible. Restore and authorization tests before launch.
+Status: PROPOSED future requirements; stage order owner-approved.
+## Stage 1 CMS (MVP)
+Public home, articles, research, project pages, documentation, release metadata, editorial CMS, staff authentication, audit, search and SEO. Public registration and community are designed now but enabled only after abuse controls and moderation are ready. ## Stage 2 Intelligence
+Tracker catalog starts with reviewed manually quarantined imported records, not live scanning. Provenance/license gate before import; signing gate before rule release.
+## Stage 3 Accounts
+Member accounts, subscriptions, verification and abuse controls.
+## Stage 4 Community
+Moderated discussions and contributions; forum build-vs-buy ADR. Public versioned API, datasets and signed extension rules remain future Intelligence deliverables.
+## Non-goals
+No public arbitrary URL scanner, malware execution, advertising trackers, mandatory extension account, automatic publication of crawler findings, Kubernetes or paid subscriptions in MVP.
+## Acceptance
+Anonymous visitors can read published content without login or nonessential cookies. Drafts are inaccessible to anonymous users. Staff can create, review, publish and withdraw content with audit records. Public routes render meaningful HTML without client JavaScript. Backup restoration and authorization tests pass before launch.
+
+Stage 0 is local TASK-001 spike only, no production approval.
