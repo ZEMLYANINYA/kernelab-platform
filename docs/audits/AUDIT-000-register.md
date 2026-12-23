@@ -1,5 +1,5 @@
 # AUDIT-000 register
-Source: Claude report 2026-12-23, base 35e5d54a5d132b0eb63e02809e20f51b2e66f0d6. All entries remain open until independent verification. Severity as reported per finding (not summary counts).
+Source: Claude report 2026-12-23, base 35e5d54a5d132b0eb63e02809e20f51b2e66f0d6. All entries remain open until independent verification. Severity as reported; summary and entries agree.
 | ID | Severity | Finding | Gate / disposition |
 |---|---|---|---|
 | F001 | HIGH | Circular approval | Spike / remediation proposed |
@@ -28,4 +28,7 @@ Source: Claude report 2026-12-23, base 35e5d54a5d132b0eb63e02809e20f51b2e66f0d6.
 | F024 | MEDIUM | Forum cost | Community |
 | F025 | LOW | Incident response | Production |
 | F026 | INFO | Pillow advisory unverified | Spike dependency verification |
-No finding is self-closed. Claude verifies documentary fixes; runtime and later gates require evidence. Original full report retained by owner. Summary severity counts in source differ from individual entries; individual entries take precedence.
+No finding is self-closed. Claude verifies documentary fixes; runtime and later gates require evidence. Original full report retained by owner. Counts verified by AUDIT-000A: 10 HIGH, 13 MEDIUM, 2 LOW, 1 INFO. Full reports remain with owner pending publication approval.
+
+## AUDIT-000A follow-up
+F004/F022 remain spike blockers pending documentary review; F021 regression addressed pending verification. F007/F008/F010/F015 partial findings addressed in specification; production/runtime gates remain. New findings N01 HIGH (baseline preservation), N02 MEDIUM (production gates), N03 MEDIUM (email), N04 MEDIUM (consistency), N05 LOW (register), N06 MEDIUM (withdraw/break-glass) all pending AUDIT-000B. N01 blocks merge/spike; N03/N06 require runtime tests. N02/N04/N05/F021 verify before merge. No self-closure.
