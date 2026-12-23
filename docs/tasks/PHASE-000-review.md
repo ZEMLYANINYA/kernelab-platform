@@ -1,5 +1,5 @@
 # Independent architecture review
-Status: AUDIT-000 and AUDIT-000A returned FIX; AUDIT-000B pending.
+Status: AUDIT-000, AUDIT-000A and AUDIT-000B returned FIX; AUDIT-000C pending.
 Review all architecture, ADR, security, requirements and runbook documents at a fixed commit. Check conflicting decisions, MVP scope, data ownership, authentication, research isolation, privacy, licensing, SEO, deployment and recovery feasibility. Explicitly review custom user model timing, import trust boundaries, moderation, signing separation and public repository exposure. Verify official dependency support and licenses. Record findings with severity, file/line, evidence and remediation; distinguish unresolved owner decisions from defects. No implementation or deployment. Spike PASS only if no open CRITICAL or designated spike blockers, owner decisions recorded, and deferred findings have explicit gates. AUDIT-001 verifies runtime evidence before final stack acceptance. TASK-001 remains blocked until approval.
 
-AUDIT-000B reviews TASK-000B diff, original base preservation, F004/F022/F021 and N01-N06, and partial F007/F008/F010/F015. No self-approval.
+AUDIT-000B reviews TASK-000B diff, original base preservation, F004/F022/F021 and N01-N06, and partial F007/F008/F010/F015. AUDIT-000C checks only TASK-000C diff and remaining F004/F022/N06/N07, plus register and gate consistency. No self-approval.
