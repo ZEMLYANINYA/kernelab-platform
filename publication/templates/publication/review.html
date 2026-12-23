@@ -3,6 +3,9 @@
 {% if error %}<p role="alert">{{ error }}</p>{% endif %}
 <h1>{{ draft.title }}</h1>
 <p>Revision {{ revision.pk }}. Slug: {{ draft.slug }}.</p>
+<dl><dt>SEO title</dt><dd>{{ draft.seo_title|default:"(none)" }}</dd>
+<dt>Search description</dt><dd>{{ draft.search_description|default:"(none)" }}</dd>
+<dt>Show in menus</dt><dd>{{ draft.show_in_menus|yesno }}</dd></dl>
 {% if draft.body %}<article>{{ draft.body|richtext }}</article>{% else %}<p>{{ draft.intro }}</p>{% endif %}
 <form method="post">{% csrf_token %}
   <input type="hidden" name="revision_id" value="{{ revision.pk }}">
