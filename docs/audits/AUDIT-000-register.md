@@ -40,3 +40,6 @@ Reviewed HEAD 685266b486d07e26a4dc8956ea26fde7292d97d2; verdict FIX. This sectio
 - DEFERRED WITH VALID GATE: F005-F011, F013-F020, F023-F026, retaining original table gates. F010 manual schema/digest validation explicitly required at Intelligence gate.
 - AUDIT-000B-N07 (MEDIUM): Stage 2 Markdown heading regression; targeted fix proposed, verify before merge.
 All 26 original findings and seven follow-up findings retained. No self-closure of TASK-000C fixes.
+
+## AUDIT-000C disposition and owner approval (2026-12-23)
+Claude documentary PASS at 82e18e378ef65ecb952f284762d36e1ec6d17cdc, accepted by owner. PR #1 merged at aba0d382695b5eaf363b9ac98eef754e982fbcb4. F004/F022/N06/N07 documentary RESOLVED; runtime obligations remain. F010 DEFERRED WITH VALID GATE (trusted expected digest source separate from artifact). Other dispositions and gates unchanged. No runtime PASS; Claude Code /memory not verified. Full report retained by owner. Owner approved spike baseline and TASK-001 preparation, not production or final stack acceptance.
