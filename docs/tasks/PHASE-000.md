@@ -1,13 +1,4 @@
-# PHASE-000 — Foundation
+# PHASE-000
 Status: IN PROGRESS.
-- [x] Initial scope and architecture draft
-- [x] Proposed stack ADR
-- [x] Initial threat model and agent workflow
-- [ ] Owner review of scope, license, language and stack
-- [ ] Verify supported dependencies and licenses
-- [ ] Define module contracts, data model and retention
-- [ ] Define deployment topology, backup RPO/RTO and operational targets
-- [ ] Independent architecture review
-- [ ] Approve PHASE-001 task
-Exit criteria: accepted ADRs, explicit non-goals, reviewed security model, testable implementation tasks and no unresolved critical findings.
-PHASE-001 requires approval; first implementation is a local-only skeleton with tests, not public deployment.
+Sequence: TASK-000A documentation remediation -> AUDIT-000A -> owner approval to merge and start spike -> TASK-001 (within PHASE-000) -> AUDIT-001 -> owner accepts final stack ADR and PHASE-000 -> PHASE-001.
+Gate for spike: no open CRITICAL or spike-blocking HIGH or other designated spike blockers. Gate for phase exit: same plus accepted stack ADR and spike evidence. Deferred feature/production findings remain tracked with explicit gates. No deployment authorized.
