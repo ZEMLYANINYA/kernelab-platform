@@ -1,0 +1,4 @@
+# TASK-000B — Remediation
+Status: documentation changes submitted; independent verification pending.
+Base 35e5d54a5d132b0eb63e02809e20f51b2e66f0d6; previous review head 057e9b1f2d0cc50da2e0749f8de6a7751324e3df.
+Restored original documents using base content and targeted substitutions/additions. F004/F022: mandatory guard and positive/negative acceptance; F021: explicit AGENTS import; N01: preserve baseline; N02: production gates; N03: email normalization; N04: synchronize deployment/import/backup/status; N05: counts corrected; N06: audited reasons in spike. Partial F007/F008/F010/F015 addressed in requirements. Full audit reports not published pending owner decision. No code or runtime validation. Rollback by reverting TASK-000B commits on branch; main untouched. Review all substitutions against original requirements, especially any removed or superseded wording. No merge or spike without independent PASS and owner approval.

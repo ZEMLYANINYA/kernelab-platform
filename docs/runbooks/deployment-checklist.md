@@ -10,4 +10,4 @@ Status: DRAFT — no deployment authorized
 - Verify image digest, dependency inventory, health checks and monitoring.
 - Obtain independent security review and owner approval.
 - Deploy approved artifact; smoke test; monitor; record release.
-Stop on unresolved critical findings, missing backup or unavailable recovery access. No live infrastructure changes in PHASE-000.
+Stop on any open CRITICAL/HIGH, any unclosed finding gated to production (see docs/audits/AUDIT-000-register.md), missing backup or unavailable recovery access. No live infrastructure changes in PHASE-000.
