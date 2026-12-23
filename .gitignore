@@ -11,3 +11,5 @@ coverage/
 *.key
 /local-data/
 /raw-observations/
+/collected-static/
+*.dump
